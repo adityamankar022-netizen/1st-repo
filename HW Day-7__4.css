@@ -1,0 +1,7 @@
+.a1{
+    padding: 5px;
+    opacity:0.5;
+}
+.a1:hover{
+    cursor: not-allowed;
+}

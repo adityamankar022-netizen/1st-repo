@@ -1,0 +1,44 @@
+#mainbox{
+    position: sticky;
+    
+    top: 0%;
+background-color: rgb(91, 102, 255);
+max-width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+margin-top: -25;
+    margin-left: -25;
+    margin-right: -25;
+
+}
+.t1{
+color:white;
+margin-left: 50px;
+
+}
+.t2{
+color: white;
+display: flex;
+gap: 40px;
+margin-right: 80px;
+font-size: large;
+}
+.r1{
+display: flex;
+justify-content: space-between;
+
+}
+.o1{
+    font-weight:bolder;
+    color: black;
+    font-size:90px;
+    margin-left: 180px;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.o2{
+    color:  rgb(91, 102, 255);
+}
+
+

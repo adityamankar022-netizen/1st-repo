@@ -1,0 +1,33 @@
+.a1{
+    background-color:darkgoldenrod;     
+      width: 100px;
+      height: 100px;        
+      padding: 20px;
+      border: 2px solid black;
+      border-radius: 16px;       
+      color:antiquewhite; 
+      padding: 20px;
+      text-align: center;   
+}
+.a2{
+    background-color:crimson;     
+      width: 100px;
+      height: 100px;   
+      padding: 20px;
+      border: 2px dashed black;
+      border-radius: 16px;       
+      color:antiquewhite; 
+      padding: 20px;
+      text-align: center;   
+}
+.a3{
+    background-color:teal;     
+      width: 100px;
+      height: 100px;       
+      padding: 20px;
+      border: 2px dotted black;
+      border-radius: 16px;       
+      color:antiquewhite; 
+      padding: 20px;
+      text-align: center;   
+}

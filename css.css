@@ -1,0 +1,32 @@
+#Adyy
+{
+color: rgb(154, 208, 255);
+background-color: brown;
+    
+}
+#Adi
+{
+    color: black;
+    background-color: coral;
+}
+
+
+.gg{
+color: crimson;
+background-color: lightyellow;
+
+}
+
+.kk
+{
+    color:black;
+    background-color:thistle;
+    font-style: italic;
+    border-radius: 100%;
+    border-bottom-left-radius: 1500px;
+    border-top-right-radius: 1400px;
+text-align: center;
+border-color:mediumblue;
+border-width: 200%;
+border-style: ridge;
+}

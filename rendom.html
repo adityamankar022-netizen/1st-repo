@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Endless Runner — HTML/CSS/JS (working)</title>
+<style>
+  :root{
+    --sky: linear-gradient(#80d0ff,#d9f1ff);
+    --ground: linear-gradient(#6ab04c,#2f9b2f);
+    --player: #ff4757;
+    --obstacle: #2f3542;
+    --width: 900px;
+    --height: 320px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:#0f1724;
+    padding:20px;
+    color:#fff;
+  }
+  .wrap{
+    width:100%;
+    max-width:var(--width);
+    text-align:center;
+  }
+  h1{font-size:18px;margin:6px 0 12px}
+  .game {
+    width:100%;
+    height:var(--height);
+    max-height:var(--height);
+    margin:0 auto;
+    position:relative;
+    overflow:hidden;
+    border-radius:12px;
+    background:var(--sky);
+    display:flex;
+    align-items:flex-end;
+    padding:20px;
+    box-shadow:0 8px 30px rgba(2,6,23,.6), inset 0 -3px 8px rgba(0,0,0,.15);
+  }
+  .ground {
+    position:absolute;
+    left:0;right:0;bottom:0;
+    height:90px;
+    background:var(--ground);
+    border-top-left-radius:30px;
+    border-top-right-radius:30px;
+    box-shadow:0 -6px 18px rgba(0,0,0,.12) inset;
+    z-index:2;
+  }
+  .player {
+    width: 40px;height:70px;
+    background:var(--player);
+    border-radius:50px;
+    position:absolute;
+    left:14%;
+    bottom:92px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:500;
+    letter-spacing:.1px;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+    z-index:6;
+  }
+  /* jump handled by JS adding .jump class */
+  .player.jump {
+    animation: jump 450ms ease-out;
+  }
+  @keyframes jump {
+    0%   { transform: translateY(0) }
+    30%  { transform: translateY(-170px) }
+    50%  { transform: translateY(-90px) }
+    80%  { transform: translateY(-20px) }
+    100% { transform: translateY(0) }
+  }
+
+  /* obstacles */
+  .obstacle {
+    position:absolute;
+    bottom:92px;
+    width:36px;
+    height:54px;
+    background:var(--obstacle);
+    border-radius:6px;
+    box-shadow:0 6px 12px rgba(250, 3, 3, 0.35);
+    z-index:5;
+    will-change:transform;
+  }
+
+  /* we'll animate obstacles across the screen with CSS classes for speed */
+  .slide-fast { animation: slide 3.2s linear infinite; }
+  .slide-med  { animation: slide 3.6s linear infinite; }
+  .slide-slow { animation: slide 4.6s linear infinite; }
+
+  @keyframes slide {
+    0%   { transform: translateX(120vw) }
+    100% { transform: translateX(-220vw) }
+  }
+
+  /* clouds */
+  .cloud {
+    position:absolute;
+    top:14px;
+    width:110px;height:42px;
+    background:rgba(255,255,255,0.85);
+    border-radius:30px;
+    filter: blur(0.9px);
+    opacity:.85;
+    z-index:10;
+  }
+  .cloud.c1{ left:6%; animation: floatCloud 28s linear infinite; top:18px }
+  .cloud.c2{ left:50%; animation: floatCloud 20s linear infinite; top:32px; opacity:.95 }
+  .cloud.c3{ left:75%; animation: floatCloud 32s linear infinite; top:12px; opacity:.75 }
+
+  @keyframes floatCloud {
+    0%{ transform:translateX(-6%) }
+    100%{ transform:translateX(-120%) }
+  }
+
+  .score {
+    position:absolute;
+    top:14px; right:14px;
+    background:rgba(0,0,0,0.28);
+    padding:6px 10px;
+    border-radius:999px;
+    font-size:13px;
+    z-index:20;
+    pointer-events:none;
+    backdrop-filter: blur(4px);
+  }
+
+  .controls {
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin-bottom:8px;
+    align-items:center;
+  }
+  button#jump{
+    appearance:none;
+    -webkit-appearance:none;
+    border:0;
+    padding:12px 18px;
+    background:linear-gradient(180deg,#ff7b82,#ff4757);
+    color:white;
+    font-weight:700;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(255,71,87,.25);
+    user-select:none;
+  }
+  button#restart{
+    appearance:none;
+    -webkit-appearance:none;
+    border:0;
+    padding:10px 14px;
+    background:linear-gradient(180deg,#3b82f6,#2563eb);
+    color:white;
+    font-weight:700;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(37,99,235,.18);
+    display:none;
+  }
+  .note {font-size:13px;color:#cfe9ff; margin-top:8px; opacity:.95}
+  .overlay {
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    z-index:30; pointer-events:none;
+  }
+  .game-over {
+    background:rgba(0,0,0,0.6);
+    padding:16px 22px;
+    border-radius:12px;
+    text-align:center;
+    display:none;
+    pointer-events:auto;
+    color:#fff;
+  }
+  .game-over h2{margin:0 0 8px}
+  .game-over p{margin:0 0 10px; opacity:.95}
+  @media (max-width:640px){
+    :root{ --height:260px }
+    .player{ left:10% }
+    .ground{ height:70px }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap" aria-live="polite">
+    <h1>Endless Runner — working version</h1>
+
+    <div class="controls">
+      <button id="jump" title="Click or press space to jump">JUMP</button>
+      <button id="restart" title="Restart game">RESTART</button>
+      <div class="score" id="score">Score: 0</div>
+    </div>
+
+    <div class="game" id="game" role="application" aria-label="Endless runner game area">
+      <div class="cloud c1" aria-hidden="true"></div>
+      <div class="cloud c2" aria-hidden="true"></div>
+      <div class="cloud c3" aria-hidden="true"></div>
+
+      <div class="player" id="player">YOU</div>
+
+      <!-- obstacles: duplicates to create continuous stream -->
+      <div class="obstacle slide-fast" style="left:110vw; top:auto;" id="ob1"></div>
+      <div class="obstacle slide-med"  style="left:210vw;" id="ob2"></div>
+      <div class="obstacle slide-slow" style="left:320vw;" id="ob3"></div>
+
+      <div class="ground" aria-hidden="true"></div>
+
+      <div class="overlay">
+        <div class="game-over" id="gameOver">
+          <h2>Game Over</h2>
+          <p id="finalScore">Your score: 0</p>
+          <button id="restart2" style="padding:10px 14px;border-radius:8px;border:0;background:#ff4757;color:#fff;cursor:pointer">Play again</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      Controls: Click/tap the JUMP button or press <strong>space</strong>. The small JS handles jumping, collisions, and scoring.
+    </div>
+  </div>
+
+<script>
+/* Simple JS game glue:
+   - jump by adding .jump class to player (animation handles vertical movement)
+   - obstacles use CSS keyframe sliding
+   - collision detected by checking bounding boxes every 20ms
+   - score increments while playing
+*/
+
+(() => {
+  const jumpBtn = document.getElementById('jump');
+  const restartBtn = document.getElementById('restart');
+  const restart2 = document.getElementById('restart2');
+  const player = document.getElementById('player');
+  const game = document.getElementById('game');
+  const scoreEl = document.getElementById('score');
+  const finalScore = document.getElementById('finalScore');
+  const gameOverBox = document.getElementById('gameOver');
+
+  const obstacles = [
+    document.getElementById('ob1'),
+    document.getElementById('ob2'),
+    document.getElementById('ob3')
+  ];
+
+  let isJumping = false;
+  let playing = true;
+  let score = 0;
+  let scoreTimer = null;
+  let collideCheck = null;
+
+  function doJump() {
+    if (!playing) return;
+    if (isJumping) return; // prevent double-jump
+    isJumping = true;
+    player.classList.add('jump');
+    // duration should match CSS animation (520ms)
+    setTimeout(() => {
+      player.classList.remove('jump');
+      isJumping = false;
+    }, 520);
+  }
+
+  // Keyboard control: spacebar to jump
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') {
+      e.preventDefault();
+      doJump();
+    }
+  });
+
+  jumpBtn.addEventListener('click', () => doJump());
+
+  function startGame() {
+    // hide game over UI
+    gameOverBox.style.display = 'none';
+    playing = true;
+    score = 0;
+    scoreEl.textContent = 'Score: 0';
+    document.getElementById('restart').style.display = 'none';
+    // ensure obstacles are reflowed (restart CSS animation)
+    obstacles.forEach((ob, i) => {
+      // force reflow restart by toggling animation
+      ob.style.animation = 'none';
+      // slight timeout to re-enable
+      setTimeout(() => {
+        // reapply classes to ensure animation restarts with slightly shifted delay
+        ob.style.animation = '';
+      }, 20 + i*30);
+    });
+
+    // start score
+    if (scoreTimer) clearInterval(scoreTimer);
+    scoreTimer = setInterval(() => {
+      score += 1;
+      scoreEl.textContent = 'Score: ' + score;
+    }, 200);
+
+    // collision checking
+    if (collideCheck) clearInterval(collideCheck);
+    collideCheck = setInterval(checkCollisions, 20);
+  }
+
+  function endGame() {
+    playing = false;
+    clearInterval(scoreTimer);
+    clearInterval(collideCheck);
+    document.getElementById('restart').style.display = 'inline-block';
+    gameOverBox.style.display = 'block';
+    finalScore.textContent = 'Your score: ' + score;
+  }
+
+  function checkCollisions() {
+    // get player rect after transforms
+    const pRect = player.getBoundingClientRect();
+    for (const ob of obstacles) {
+      const oRect = ob.getBoundingClientRect();
+      // a small tolerance so jumps look fair
+      const overlapX = !(pRect.right < oRect.left + 6 || pRect.left > oRect.right - 6);
+      const overlapY = !(pRect.bottom < oRect.top + 6 || pRect.top > oRect.bottom - 6);
+      if (overlapX && overlapY) {
+        endGame();
+        return;
+      }
+    }
+  }
+
+  // restart handlers
+  restartBtn.addEventListener('click', () => {
+    // reload obstacle animations by forcing reflow
+    obstacles.forEach(ob => {
+      ob.style.animation = 'none';
+      // tiny reposition to avoid immediate collision on restart
+      ob.getBoundingClientRect(); // reflow
+      ob.style.animation = '';
+    });
+    startGame();
+  });
+  restart2.addEventListener('click', () => {
+    restartBtn.click();
+  });
+
+  // initialize
+  startGame();
+
+  // Safety: make obstacles start from different offsets (so they don't overlap exactly)
+  // We'll slightly stagger their animation-delay inline to make play interesting:
+  obstacles[0].style.animationDelay = '0s';
+  obstacles[1].style.animationDelay = '1.3s';
+  obstacles[2].style.animationDelay = '2.1s';
+
+  // Helpful: when user clicks game area, treat it as jump (mobile convenience)
+  game.addEventListener('pointerdown', (e) => {
+    // avoid treating clicks on restart button as jump
+    if (e.target.closest('#restart') || e.target.closest('#restart2')) return;
+    doJump();
+  });
+
+})();
+</script>
+</body>
+</html>

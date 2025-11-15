@@ -1,0 +1,19 @@
+.a1{
+background-color: rgb(250, 55, 94);
+border: 2px solid black ;
+border-radius: 8px;
+text-align: center;
+margin-left: 40%;
+width: 300px;
+height: 420px;
+box-shadow: 10px 10px 10px rgb(78, 78, 78);
+font-size:larger;
+padding: 10px;
+}
+.a2{
+    border: 2px solid black;
+    border-radius: 100%;
+}
+
+
+

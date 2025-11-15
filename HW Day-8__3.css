@@ -1,0 +1,43 @@
+#ad1{
+    border: 5px solid red;
+    padding: 10px;
+    display: flex;
+    gap: 20px;
+}
+.a1{
+    border: 5px solid black;
+    width: 200px;
+    height: 300px;
+    background-color: crimson;
+    border-radius: 5px;
+    padding: 10px;
+    box-shadow: 10px 10px 10px rgb(78, 78, 78);
+}
+.a1:hover{
+    background-color: aqua;
+}
+.a2{
+    background-color: beige;
+    border: 5px solid black;
+    width: 200px;
+    height: 300px;
+    border-radius: 5px;
+    padding: 10px;
+    box-shadow: 10px 10px 10px rgb(78, 78, 78);
+}
+.a2:hover{
+    background-color:blue;
+
+}
+.a3{
+    background-color: gold;
+    border: 5px solid black;
+    width: 200px;
+    height: 300px;
+    border-radius: 5px;
+    padding: 10px;
+    box-shadow: 10px 10px 10px rgb(78, 78, 78);
+}
+.a3:hover{
+    background-color:deeppink;
+}

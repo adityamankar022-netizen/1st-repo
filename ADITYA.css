@@ -1,0 +1,54 @@
+.s1{
+    
+    
+}
+.a1{
+    border: 2px solid ;
+    border-radius: 5px;
+    margin-left: 20px;
+    margin-right: 20px;
+    padding: 20px;
+    background-color: rgb(84, 170, 255);
+    color: white;
+    border-radius: 16px;
+   
+}
+.d1{
+    font-size:x-large;
+}
+.d2{
+   
+   margin-left: 400px;
+font-size:medium;
+}
+.a2{
+border: 2px solid ;
+    border-radius: 5px;
+    margin-left: 20px;
+    margin-right: 20px;
+    padding: 14px;
+    background-color: rgb(84, 170, 255);
+    color: white;
+    border-radius: 16px;
+    font-size:x-large;
+    display: flex;
+   
+
+}
+.d3{
+    margin-left: 250px;
+    border: 2px solid white;
+    border-radius: 5px;
+    background-color: white;
+width: 800px;
+height: 27px;
+padding: 3px;
+
+}
+.d4{
+    color: gray;
+
+}
+.d5{
+   
+}

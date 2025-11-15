@@ -1,0 +1,27 @@
+.a1{   
+border: 2px ridge black;
+padding: 5px;
+margin: 50%;
+border-radius: 4px;
+background-color:lawngreen;
+color:indigo;
+box-shadow: 0 0 10px lawngreen;
+}
+.a2{   
+border: 2px ridge black;
+padding: 5px;
+margin: 50%;
+border-radius: 4px;
+background-color:cyan;
+color:brown;
+box-shadow: 0 0 10px cyan;
+}
+.a3{   
+border: 2px ridge black;
+padding: 5px;
+margin: 50%;
+border-radius: 4px;
+background-color:crimson;
+color:bisque;
+box-shadow: 0 0 10px crimson;
+}

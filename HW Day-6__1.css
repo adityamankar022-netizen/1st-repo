@@ -1,0 +1,13 @@
+.a1{
+    background-color:darkgoldenrod;     
+      width: 300px;
+      height: 300px;
+      margin: 100px auto;                
+      border: 2px solid black;
+      border-radius: 16px;       
+      color:antiquewhite; 
+      text-align: center;   
+      box-shadow: 5px 5px 5px ;
+      color: black;
+      align-content: center;
+}

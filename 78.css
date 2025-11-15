@@ -1,0 +1,20 @@
+#op{
+    background-color:blanchedalmond;
+color: crimson;
+
+border-bottom: 2px chartreuse;
+border-bottom-style: dotted;
+border-top: 2px coral;
+border-top-style: solid;
+border-left: 2px blue;
+border-left-style: dashed;
+border-right:7px palevioletred;
+border-right-style:ridge;
+
+padding-top: 10px;
+padding-bottom: 10px;
+
+margin-top: 100px;
+margin-left: 10px;
+
+}

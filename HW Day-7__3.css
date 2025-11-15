@@ -1,0 +1,19 @@
+.a1{
+    border: 2px solid beige;
+    background-color:black;
+    padding: 4px;
+    color: beige;
+}
+.a1:hover{
+    background-color:chocolate;
+
+}
+.a2 {
+    border: 2px outset black;
+    background-color: aqua;
+    padding: 4px;
+    
+}
+.a2:hover{
+    background-color: blueviolet;
+}
